@@ -42,8 +42,8 @@ Each job triggers the next one automatically, forming a continuous flow.
 **Steps:**
 
 1. Create another Freestyle Project → Name it `build-job`.
-2. In **Build Triggers**, choose **Build after other projects are built** → Enter `pull-job`.
-3. In **Build Steps**, you can add commands for compiling or preparing files (for example, zipping the project folder).
+2. (Optional) In **Build Triggers**, choose **Build after other projects are built** → Enter `pull-job`.
+3. In **Build Steps**, you can add commands for compiling or preparing files (for example, `echo "build successfullu"` or zipping the project folder).
 4. Under **Post-build Actions**, select **Build other projects** → Enter `test-job`.
 5. Click **Save**.
 
@@ -58,8 +58,8 @@ Each job triggers the next one automatically, forming a continuous flow.
 **Steps:**
 
 1. Create a new Freestyle Project → Name it `test-job`.
-2. In **Build Triggers**, select **Build after other projects are built** → Enter `build-job`.
-3. In **Build Steps**, add commands or scripts to run your test cases (e.g., unit tests or basic checks).
+2. (Optional) In **Build Triggers**, select **Build after other projects are built** → Enter `build-job`.
+3. In **Build Steps**, add commands or scripts to run your test cases (e.g.,`echo "test successfull"` unit tests or basic checks).
 4. Under **Post-build Actions**, select **Build other projects** → Enter `deploy-job`.
 5. Click **Save**.
 
@@ -74,8 +74,8 @@ Each job triggers the next one automatically, forming a continuous flow.
 **Steps:**
 
 1. Create a Freestyle Project → Name it `deploy-job`.
-2. In **Build Triggers**, choose **Build after other projects are built** → Enter `test-job`.
-3. In **Build Steps**, add commands for deployment (like copying files, restarting a service, or updating a web server).
+2. (Optional) In **Build Triggers**, choose **Build after other projects are built** → Enter `test-job`.
+3. In **Build Steps**, add commands for deployment (like`echo "application deploy successfully`, copying files, restarting a service, or updating a web server).
 4. Save and run the pipeline.
 
 ---
